@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>January 2 • Mannam Jayanthi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f172a;
+            color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            user-select: none;
+        }
+
+        /* Hidden Checkbox State (Works 100% even if JavaScript is disabled!) */
+        #startToggle {
+            display: none;
+        }
+
+        /* TAP-TO-START COVER */
+        .start-cover {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #0f172a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.4s ease, visibility 0.4s;
+        }
+
+        #startToggle:checked ~ .start-cover {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .cal-chip {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .open-btn {
+            display: inline-block;
+            margin-top: 22px;
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            color: #090d16;
+            padding: 15px 32px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+        }
+
+        /* MAIN PHONE CARD */
+        .phone-frame {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 400px;
+            max-height: 94vh;
+            overflow-y: auto;
+            background: #1e293b;
+            border: 2px solid rgba(148, 163, 184, 0.25);
+            border-radius: 28px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        #startToggle:checked ~ .phone-frame {
+            animation: cardPartyGlow 0.5s ease 3.3s forwards;
+        }
+
+        @keyframes cardPartyGlow {
+            to {
+                border-color: #f472b6;
+                box-shadow: 0 20px 55px rgba(244, 114, 182, 0.3);
+            }
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.16);
+            color: #7dd3fc;
+            padding: 5px 14px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        /* HAPPY BIRTHDAY HEADER (Reveals at 3.2s) */
+        .bday-header {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: #38bdf8;
+            line-height: 1.1;
+            opacity: 0;
+            max-height: 0;
+            transform: scale(0.5);
+            overflow: hidden;
+        }
+
+        #startToggle:checked ~ .phone-frame .bday-header {
+            animation: popHeader 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 3.2s forwards;
+        }
+
+        @keyframes popHeader {
+            to {
+                opacity: 1;
+                max-height: 55px;
+                margin-bottom: 4px;
+                transform: scale(1);
+            }
+        }
+
+        /* PURE CSS MORPHING WORD: MANNAM JAYANTHI -> MANNATH */
+        .word-stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 56px;
+            margin: 4px 0 10px;
+            font-weight: 900;
+            font-size: clamp(1.3rem, 5.8vw, 1.95rem);
+            color: #f8fafc;
+        }
+
+        .keep {
+            display: inline-block;
+        }
+
+        .drop {
+            display: inline-block;
+            max-width: 1.5em;
+            overflow: hidden;
+        }
+
+        .swap-t, .swap-h {
+            display: inline-block;
+            position: relative;
+        }
+
+        #startToggle:checked ~ .phone-frame .keep {
+            animation: growName 0.7s ease 3.2s forwards;
+        }
+
+        #startToggle:checked ~ .phone-frame .drop {
+            animation: yeetDrop 0.8s ease 2.8s forwards;
+        }
+
+        #startToggle:checked ~ .phone-frame .swap-t {
+            animation: morphToT 0.8s ease 2.9s forwards;
+        }
+
+        #startToggle:checked ~ .phone-frame .swap-h {
+            animation: morphToH 0.8s ease 2.9s forwards;
+        }
+
+        @keyframes growName {
+            to {
+                font-size: clamp(2.2rem, 9.5vw, 3rem);
+                color: #f472b6;
+            }
+        }
+
+        @keyframes yeetDrop {
+            to {
+                opacity: 0;
+                transform: translateY(-40px) rotate(30deg) scale(0.1);
+                max-width: 0;
+            }
+        }
+
+        @keyframes morphToT {
+            45% { opacity: 0; transform: scale(0.2) rotate(-180deg); }
+            50% { opacity: 0; font-size: 0; }
+            100% { opacity: 1; font-size: clamp(2.2rem, 9.5vw, 3rem); color: #f472b6; transform: scale(1); }
+        }
+
+        @keyframes morphToH {
+            45% { opacity: 0; transform: scale(0.2) rotate(180deg); }
+            50% { opacity: 0; font-size: 0; }
+            100% { opacity: 1; font-size: clamp(2.2rem, 9.5vw, 3rem); color: #f472b6; transform: scale(1); }
+        }
+
+        .swap-t::after { content: "M"; }
+        .swap-h::after { content: "J"; }
+
+        #startToggle:checked ~ .phone-frame .swap-t::after {
+            animation: textT 0.1s linear 3.25s forwards;
+        }
+        #startToggle:checked ~ .phone-frame .swap-h::after {
+            animation: textH 0.1s linear 3.25s forwards;
+        }
+
+        @keyframes textT { to { content: "T"; } }
+        @keyframes textH { to { content: "H"; } }
+
+        /* BIG IMAGE PLACEHOLDER (Reveals AFTER Happy Birthday Mannath!) */
+        .photo-slot {
+            width: 100%;
+            max-width: 260px;
+            height: 0;
+            max-height: 0;
+            margin: 0 auto;
+            border-radius: 20px;
+            background: #0f172a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            opacity: 0;
+            transform: scale(0.4);
+        }
+
+        #startToggle:checked ~ .phone-frame .photo-slot {
+            animation: popBigPhoto 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 3.75s forwards;
+        }
+
+        @keyframes popBigPhoto {
+            to {
+                height: 240px;
+                max-height: 240px;
+                margin: 10px auto 14px;
+                border: 3px solid #f472b6;
+                opacity: 1;
+                transform: scale(1);
+                box-shadow: 0 12px 35px rgba(244, 114, 182, 0.4);
+            }
+        }
+
+        .photo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CAPTIONS & ROAST PANEL */
+        .caption-1, .caption-2 {
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .caption-2 {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        #startToggle:checked ~ .phone-frame .caption-1 {
+            animation: hideCap 0.3s ease 1.5s forwards;
+        }
+
+        #startToggle:checked ~ .phone-frame .caption-2 {
+            animation: showCap2 0.4s ease 1.55s forwards, hideCap 0.3s ease 3.15s forwards;
+        }
+
+        @keyframes hideCap {
+            to { opacity: 0; max-height: 0; margin: 0; overflow: hidden; }
+        }
+
+        @keyframes showCap2 {
+            to { opacity: 1; max-height: 60px; }
+        }
+
+        .roast-panel {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px dashed rgba(56, 189, 248, 0.5);
+            border-radius: 18px;
+            padding: 14px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        #startToggle:checked ~ .phone-frame .roast-panel {
+            animation: openRoast 0.7s ease 3.9s forwards;
+        }
+
+        @keyframes openRoast {
+            to {
+                opacity: 1;
+                max-height: 280px;
+            }
+        }
+
+        .hl {
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        .replay-label {
+            display: inline-block;
+            margin-top: 12px;
+            background: linear-gradient(135deg, #38bdf8, #f472b6);
+            color: #090d16;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pure CSS Click Handler -->
+    <input type="checkbox" id="startToggle">
+
+    <!-- AUDIO PLACEHOLDER: Replace "mannath-meri.mp3" with your song file -->
+    <audio id="bgAudio" preload="none" loop>
+        <source src="mannath-meri.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- START SCREEN -->
+    <div class="start-cover">
+        <div class="cal-chip">📅 JANUARY 2 • KERALA HOLIDAY</div>
+        <h2 style="font-size: 1.75rem; line-height: 1.25; max-width: 310px;">
+            Why is tomorrow a Public Holiday? 🤔
+        </h2>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 10px; max-width: 280px;">
+            Tap below to check the official reason...
+        </p>
+        <label for="startToggle" class="open-btn" onclick="triggerAudio()">Check Holiday Reason 👀</label>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="phone-frame">
+        <div class="status-badge">📅 JAN 2 • PUBLIC HOLIDAY</div>
+
+        <div class="bday-header">HAPPY BIRTHDAY</div>
+
+        <!-- MANNAM JAYANTHI -> MANNATH -->
+        <div class="word-stage">
+            <span class="keep">M</span><span class="keep">A</span><span class="keep">N</span><span class="keep">N</span><span class="keep">A</span><span class="swap-t"></span><span class="drop">&nbsp;</span><span class="swap-h"></span><span class="drop">A</span><span class="drop">Y</span><span class="drop">A</span><span class="drop">N</span><span class="drop">T</span><span class="drop">H</span><span class="drop">I</span>
+        </div>
+
+        <!-- BIG IMAGE PLACEHOLDER: Replace "mannath-photo.jpg" with your friend's photo -->
+        <div class="photo-slot">
+            <img src="mannath-photo.jpg" alt="Mannath">
+        </div>
+
+        <p class="caption-1">Wait a second... read that spelling one more time 👀</p>
+        <p class="caption-2">My ears: <i>"Did they just say <span class="hl">MANNATH</span>?!"</i> 🦻😂</p>
+
+        <div class="roast-panel">
+            <p style="font-size: 0.86rem; line-height: 1.45; color: #e2e8f0;">
+                Bro, we know it's <span class="hl">your birthday</span> 😂—but <span class="hl">Mannam Jayanthi</span> 🙈 <span class="hl">Mannath</span>!
+            </p>
+            <p style="font-size: 0.84rem; font-weight: 800; color: #38bdf8; margin-top: 8px;">
+                Holiday declared in your name = mandatory treat tomorrow! 🍕🥤
+            </p>
+            <label for="startToggle" class="replay-label" onclick="stopAudio()">↻ Replay</label>
+        </div>
+    </div>
+
+    <script>
+        function triggerAudio() {
+            setTimeout(function() {
+                var a = document.getElementById('bgAudio');
+                if (a) { a.currentTime = 0; a.play().catch(function(){}); }
+            }, 3400);
+        }
+        function stopAudio() {
+            var a = document.getElementById('bgAudio');
+            if (a) { a.pause(); a.currentTime = 0; }
+        }
+    </script>
+</body>
+</html>
